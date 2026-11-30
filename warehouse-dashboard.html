@@ -689,8 +689,50 @@ body{font-family:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI","Ping
 @media(prefers-reduced-motion:reduce){.panel-toolbar input,.panel-toolbar select,.panel-toolbar .ms-select-btn,.panel-toolbar .btn-export,.wd-more>summary,#wd-theme{transition:none}}
 
 </style>
-</head>
-<body><!-- wd-login-gate -->
+<style>
+/* Restored review, using the current inventory theme tokens and compact dimensions. */
+#panel-meeting{overflow:hidden}
+#panel-meeting .meeting-section{padding:15px 17px}
+#panel-meeting .meeting-section-head{gap:12px;margin-bottom:9px}
+#panel-meeting .meeting-section-title{font-size:14px;margin-bottom:10px}
+#panel-meeting .meeting-section-head .meeting-section-title{margin:0}
+#panel-meeting .meeting-section-filters{gap:7px;flex-wrap:wrap}
+#panel-meeting select{font:inherit;font-size:12px;min-height:32px;max-width:260px;padding:5px 9px;border:1px solid var(--line-strong);border-radius:7px;background:var(--card);color:var(--text)}
+#meetingScope{margin:0 0 12px;font-size:11px;line-height:1.5;color:var(--muted)}
+#meetingLegend{display:flex;justify-content:flex-end;gap:15px;flex-wrap:wrap;padding-top:8px;font-size:11px;color:var(--muted)}
+#meetingLegend span,.region-bar-counts span{display:inline-flex;align-items:center;gap:5px}
+.meeting-dot{display:inline-block;flex:none;width:6px;height:6px;border-radius:50%;background:var(--muted-light)}
+.meeting-dot.alert{background:var(--red)}.meeting-dot.normal{background:var(--green)}.meeting-dot.norestock{background:var(--amber)}
+#panel-meeting .region-bar-row{gap:14px;padding:10px 0}
+#panel-meeting .region-bar-label{width:170px;font-size:12px;font-weight:600}
+#panel-meeting .region-bar-label small{display:block;margin-top:4px;font-weight:400;font-size:11px;color:var(--muted)}
+#panel-meeting .region-bar-track{height:12px;border-radius:4px;box-shadow:inset 0 1px 2px #0001}
+#panel-meeting .region-bar-seg{opacity:.77}
+#panel-meeting .region-bar-counts{width:250px;display:flex;justify-content:flex-end;align-items:center;gap:11px;font-size:11px;font-variant-numeric:tabular-nums}
+#panel-meeting .region-bar-counts b{font-weight:500;min-width:50px;color:var(--text)}
+#panel-meeting .risk-region{margin-bottom:18px}
+#panel-meeting .risk-region-title{display:flex;align-items:center;gap:10px;font-size:12px;border-left:3px solid var(--accent);padding-left:9px}
+#panel-meeting .risk-region-title span{font-size:11px;color:var(--muted);font-weight:400}
+#panel-meeting .table-wrap{border:1px solid var(--border);border-radius:7px;max-height:400px;min-height:0;overflow:auto}
+#panel-meeting table{font-size:12px;min-width:1120px}
+#panel-meeting th{background:var(--head);color:var(--text);font-size:11px;padding:9px}
+#panel-meeting td{padding:8px 9px;font-variant-numeric:tabular-nums}
+#panel-meeting tbody tr:nth-child(even){background:var(--panel-2)}
+#panel-meeting .name-cell{min-width:160px;max-width:220px}
+.meeting-days{color:var(--red)}.meeting-sku{white-space:nowrap}
+.meeting-stock-link{padding:0;border:0;background:none;font:inherit;color:var(--text);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+@media(max-width:850px){
+  #panel-meeting .meeting-section{padding:13px}
+  #panel-meeting .meeting-section-head{align-items:flex-start;flex-direction:column}
+  #panel-meeting .region-bar-row{display:grid;grid-template-columns:minmax(110px,1fr) 1.5fr;gap:7px 12px}
+  #panel-meeting .region-bar-label{width:auto}
+  #panel-meeting .region-bar-counts{grid-column:1/-1;width:auto;justify-content:flex-end}
+  #meetingLegend{justify-content:flex-start;gap:12px}
+}
+
+</style></head>
+<body>
+<!-- wd-login-gate -->
 <style>
   body.wd-locked > *:not(#wd-login) { display: none !important; }
   #wd-login { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center;
@@ -1178,7 +1220,6 @@ html:has(body.wd-locked),html:has(#wd-intro[open]){zoom:1}
 })();
 
 </script>
-
 <div id="app">
   <aside id="sidebar" aria-label="仓储库存导航">
     <div class="brand"><div class="wordmark">PLAUD<span aria-hidden="true">✳</span></div>
@@ -1188,6 +1229,7 @@ html:has(body.wd-locked),html:has(#wd-intro[open]){zoom:1}
     <nav>
       <button type="button" class="nav-item active" data-tab="vertical" title="库存明细 / Inventory"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label" data-i18n="navVertical">库存明细 · 竖版</span></button>
       <button type="button" class="nav-item" data-tab="horizontal" title="SKU透视 / SKU overview"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label" data-i18n="navHorizontal">SKU透视 · 横版</span></button>
+      <button type="button" class="nav-item" data-tab="meeting" title="周会汇报 / Weekly Review"><span class="nav-icon" aria-hidden="true">▥</span><span class="nav-label" data-i18n="navMeeting">周会汇报</span></button>
     </nav>
     <div class="sidebar-foot"><button type="button" id="navFootnoteJump" title="取数逻辑 / Field logic"><span aria-hidden="true">ⓘ</span><span class="nav-label" data-i18n="navFootnotes">取数逻辑说明</span></button><small>PLAUD · GLOBAL LOGISTICS</small></div>
   </aside>
@@ -1243,6 +1285,25 @@ html:has(body.wd-locked),html:has(#wd-intro[open]){zoom:1}
         <span class="count-label" id="hCount"></span>
       </div>
       <div class="table-wrap"><table id="wideTable"><thead></thead><tbody></tbody></table></div>
+    </div>
+
+    <div id="panel-meeting" class="panel-card" style="display:none;">
+      <div class="meeting-section">
+        <div class="meeting-section-head">
+          <div class="meeting-section-title" data-i18n="meetingRegionTitle">区域告警占比</div>
+          <div class="meeting-section-filters">
+            <select id="meetingRegion"></select>
+            <select id="meetingWarehouse"></select>
+          </div>
+        </div>
+        <p id="meetingScope"></p>
+        <div id="regionBars"></div>
+        <div id="meetingLegend"></div>
+      </div>
+      <div class="meeting-section">
+        <div class="meeting-section-title" data-i18n="meetingRiskTitle">本周优先处理清单</div>
+        <div id="riskLists"></div>
+      </div>
     </div>
 
     <div class="footnotes" id="footnotes"></div>
@@ -2658,6 +2719,107 @@ function renderFootnotes(){
   el.innerHTML = `<div class="ft-title">${t.footTitle}</div>` + t.footnotes.join('<br><br>');
 }
 
+/* Weekly review uses the same snapshot and alert result as the inventory tables. */
+const WD_MEETING = (() => {
+  const C = Object.freeze(Object.fromEntries(DATA.vcols.map((name, i) => [name, i])));
+  const warehouseKey = r => r[C.System] + '|' + r[C.Warehouse];
+  function rows(region = '', warehouse = '') {
+    return DATA.vrows.filter(r => {
+      const group = regionOf(r[C.System], r[C.Warehouse]);
+      return REGION_ORDER.includes(group) && (!region || group === region) &&
+        (!warehouse || warehouseKey(r) === warehouse);
+    });
+  }
+  function counts(source) {
+    const result = {ALERT: 0, Normal: 0, 'N/A': 0, NoRestock: 0};
+    source.forEach(r => result[alertCode(r[C['Stock Alert']])]++);
+    return result;
+  }
+  function priorities(source) {
+    const days = r => typeof r[C['Days of Cover']] === 'number' ? r[C['Days of Cover']] : Infinity;
+    return source.filter(r => alertCode(r[C['Stock Alert']]) === 'ALERT').sort((a, b) =>
+      days(a) - days(b) || String(a[C.SKU]).localeCompare(String(b[C.SKU])));
+  }
+  return Object.freeze({C, warehouseKey, rows, counts, priorities});
+})();
+
+function meetingRows() {
+  return WD_MEETING.rows(document.getElementById('meetingRegion').value,
+                         document.getElementById('meetingWarehouse').value);
+}
+
+function populateMeetingSelects() {
+  const t = I18N[LANG], region = document.getElementById('meetingRegion');
+  const warehouse = document.getElementById('meetingWarehouse');
+  const previousRegion = region.value, previousWarehouse = warehouse.value;
+  region.innerHTML = '<option value="">' + esc(t.regionFilterAll) + '</option>' +
+    REGION_ORDER.map(r => `<option value="${r}">${esc(t.regionLabels[r])}</option>`).join('');
+  region.value = REGION_ORDER.includes(previousRegion) ? previousRegion : '';
+  const C = WD_MEETING.C, options = new Map();
+  WD_MEETING.rows(region.value).forEach(r => options.set(WD_MEETING.warehouseKey(r),
+    whShort(r[C.Warehouse]) + ' · ' + r[C.System]));
+  warehouse.innerHTML = '<option value="">' + esc(t.meetingWarehouseAll) + '</option>' +
+    [...options].sort((a,b) => a[1].localeCompare(b[1])).map(([value,label]) =>
+      `<option value="${escAttr(value)}">${esc(label)}</option>`).join('');
+  warehouse.value = options.has(previousWarehouse) ? previousWarehouse : '';
+  region.setAttribute('aria-label', t.regionFilterAll);
+  warehouse.setAttribute('aria-label', t.meetingWarehouseAll);
+}
+
+function renderMeeting() {
+  populateMeetingSelects();
+  const t = I18N[LANG], C = WD_MEETING.C, source = meetingRows();
+  const selected = document.getElementById('meetingRegion').value;
+  const groups = selected ? [selected] : REGION_ORDER;
+  const statusNames = LANG === 'zh' ? ['库存警告','库存正常','无销量参考','不补货'] :
+    ['Stock alert','Normal','No sales rate','No restock'];
+  const statuses = ['ALERT','Normal','N/A','NoRestock'];
+  const classes = ['alert','normal','na','norestock'];
+  document.getElementById('meetingScope').textContent = LANG === 'zh' ?
+    `库存快照 ${DATA.stats.as_of} · 按仓库 × SKU统计，沿用原区域划分及退货仓排除规则` :
+    `Snapshot ${DATA.stats.as_of} · Warehouse × SKU rows; existing region and returns-warehouse rules`;
+  document.getElementById('meetingLegend').innerHTML = statusNames.map((label,i) =>
+    `<span><i class="meeting-dot ${classes[i]}"></i>${esc(label)}</span>`).join('');
+  document.getElementById('regionBars').innerHTML = groups.map(region => {
+    const rows = source.filter(r => regionOf(r[C.System],r[C.Warehouse]) === region);
+    const counts = WD_MEETING.counts(rows), total = rows.length;
+    const pct = value => total ? value / total * 100 : 0;
+    return `<div class="region-bar-row"><div class="region-bar-label">${esc(t.regionLabels[region])}
+      <small>${LANG === 'zh' ? '警告占比' : 'Alert ratio'} ${pct(counts.ALERT).toFixed(1)}%</small></div>
+      <div class="region-bar-track" role="img" aria-label="${escAttr(statusNames.map((n,i)=>n+': '+counts[statuses[i]]).join(', '))}">
+      ${statuses.map((code,i)=>`<div class="region-bar-seg ${classes[i]}" style="width:${pct(counts[code])}%" title="${escAttr(statusNames[i])}: ${counts[code]}"></div>`).join('')}</div>
+      <div class="region-bar-counts">${statuses.map((code,i)=>`<span><i class="meeting-dot ${classes[i]}"></i>${counts[code]}</span>`).join('')}<b>${esc(t.regionTotal(total))}</b></div></div>`;
+  }).join('');
+  document.getElementById('riskLists').innerHTML = groups.map(region => {
+    const rows = WD_MEETING.priorities(source.filter(r => regionOf(r[C.System],r[C.Warehouse]) === region));
+    const title = `<div class="risk-region-title">${esc(t.regionLabels[region])}<span>${esc(t.riskCount(rows.length))}</span></div>`;
+    if (!rows.length) return `<section class="risk-region">${title}<div class="risk-empty">${LANG==='zh'?'当前范围暂无库存警告': 'No stock alerts in this selection'}</div></section>`;
+    const fmt = v => typeof v === 'number' ? v.toLocaleString('en-US',{maximumFractionDigits:2}) : '—';
+    const headers = [...t.riskHeaders];
+    headers[4] = LANG === 'zh' ? '预测日均（四周 / 当周）' : 'Forecast daily (4wk / week)';
+    const body = rows.map(r => {
+      const key = [r[C.System],r[C.Warehouse],r[C.SKU]].join('|');
+      const link = (type, value) => typeof value === 'number' && value > 0 ?
+        `<button type="button" class="meeting-stock-link ${type}-link" data-key="${escAttr(key)}" data-sys="${escAttr(r[C.System])}" data-wh="${escAttr(r[C.Warehouse])}" data-sku="${escAttr(r[C.SKU])}" data-total="${value}">${fmt(value)}</button>` : fmt(value);
+      return `<tr><td>${esc(r[C.System])}</td><td>${esc(whShort(r[C.Warehouse]))}</td>
+        <td class="meeting-sku">${esc(r[C.SKU])}</td><td class="name-cell" title="${escAttr(r[C['SKU Name']])}">${esc(r[C['SKU Name']])}</td>
+        <td>${fmt(r[C['Monthly Avg/Day']])} / ${fmt(r[C['Weekly Avg/Day']])}</td><td>${fmt(r[C['History Sales Daily']])}</td>
+        <td>${link('soh',r[C.SOH])}</td><td>${link('iti',r[C.ITI])}</td>
+        <td class="meeting-days"><b>${fmt(r[C['Days of Cover']])}</b></td><td>${esc(r[C.ETA]) || '—'}</td>
+        <td>${alertBadgeHtml(r[C['Stock Alert']])}</td></tr>`;
+    }).join('');
+    return `<section class="risk-region">${title}<div class="table-wrap"><table class="risk-table"><thead><tr>${headers.map(h=>'<th>'+esc(h)+'</th>').join('')}</tr></thead><tbody>${body}</tbody></table></div></section>`;
+  }).join('');
+  // Keep the shared headline metrics and risk shortcuts within the review's current scope.
+  document.dispatchEvent(new Event('wd-meeting-change'));
+}
+
+function initMeetingControls() {
+  document.getElementById('meetingRegion').addEventListener('change', renderMeeting);
+  document.getElementById('meetingWarehouse').addEventListener('change', renderMeeting);
+}
+
+
 function applyStaticI18n(){
   const t = I18N[LANG];
   document.querySelectorAll('[data-i18n]').forEach(el=>{
@@ -2683,6 +2845,7 @@ function setLang(lang){
   populateHorizontalSelects();
   applyHorizontalFilter();
   renderFootnotes();
+  renderMeeting();
 }
 
 document.getElementById('btnZh').addEventListener('click', ()=>setLang('zh'));
@@ -2695,6 +2858,7 @@ document.querySelectorAll('.nav-item').forEach(t=>{
     const which = t.dataset.tab;
     document.getElementById('panel-vertical').style.display = which==='vertical' ? '' : 'none';
     document.getElementById('panel-horizontal').style.display = which==='horizontal' ? '' : 'none';
+    document.getElementById('panel-meeting').style.display = which==='meeting' ? '' : 'none';
     // sticky column offsets are measured from getBoundingClientRect(); the first pass runs
     // while this panel is display:none, so every width reads 0 and all four ID columns
     // stack at left:0. Re-measure once the panel is actually on screen.
@@ -2706,6 +2870,7 @@ document.querySelectorAll('.nav-item').forEach(t=>{
 renderVerticalBody();
 initVerticalControls();
 initHorizontalControls();
+initMeetingControls();
 setLang('zh');
 refreshStatusesFromRelay();
 </script>
@@ -2803,18 +2968,21 @@ const WD_RISK = (() => {
     overdue:text('预计到货日已过 · 待核实','ETA passed · verify'),late:text('可能先缺货后到货','Stock may run out before ETA'),
     insufficient:text('含在途仍低于安全水位','Inbound still below safety stock'),check:text('已有在途 · 核实到货','Inbound · check arrival')})[code]||'';
   const riskFlags=r=>WD_RISK.flags(r,V,DATA.stats.as_of);
+  const isMeeting=()=>document.getElementById('panel-meeting')?.style.display!=='none';
   const isWide=()=>document.getElementById('panel-horizontal').style.display!=='none';
   const riskName=type=>({all:text('全部记录','All records'),alert:text('库存警告','Stock alerts'),stockout:text('可用为0','Zero available'),
     'no-inbound':text('警告且无在途','Alert · no inbound'),late:text('到货可能偏晚','Potential late arrival'),overdue:text('预计日期已过','ETA passed'),
     enum:text('枚举待维护','Enum gaps'),forecast:text('预测未覆盖','Forecast unavailable')})[type]||'';
   function currentRows() {
+    if(isMeeting())return meetingRows();
     if (document.getElementById('panel-horizontal').style.display==='none') return vFiltered;
     const skus = new Set(hFiltered.map(r=>r.sku));
     const wh = new Set(hVisibleIdx.map(i=>HG.wh_meta[i].join('|')));
     return DATA.vrows.filter(r=>skus.has(r[V.SKU])&&wh.has(r[V.System]+'|'+r[V.Warehouse]));
   }
-  function baseScopeRows(){return isWide()?currentRows():vScopeRows;}
+  function baseScopeRows(){return isMeeting()||isWide()?currentRows():vScopeRows;}
   function scopeName(){
+    if(isMeeting())return document.getElementById("meetingRegion").selectedOptions[0]?.textContent+" · "+document.getElementById("meetingWarehouse").selectedOptions[0]?.textContent;
     if(!isWide()&&detailScope)return detailScopeLabel;
     if(isWide()){
       const region=document.getElementById('hRegion').selectedOptions[0]?.textContent||'';
@@ -2830,11 +2998,11 @@ const WD_RISK = (() => {
     const scope=scopeName();
     const html=`<span class="wd-risk-context">${esc(scope)}</span>`+types.map(type=>{
       const count=flags.filter(f=>f[type]).length;
-      return `<button type="button" data-risk="${type}" class="wd-risk-chip ${type==='forecast'?'wd-info-chip':''} ${!isWide()&&quickRisk===type?'selected':''}" ${count?'':'disabled'}>${riskName(type)} <b>${count}</b><span>${text('条','rows')}</span></button>`;
-    }).join('')+(!isWide()&&detailScope?`<button type="button" data-clear-risk="1" class="wd-risk-clear">${text('清除风险范围','Clear risk scope')} ×</button>`:'');
+      return `<button type="button" data-risk="${type}" class="wd-risk-chip ${type==='forecast'?'wd-info-chip':''} ${!isMeeting()&&!isWide()&&quickRisk===type?'selected':''}" ${count?'':'disabled'}>${riskName(type)} <b>${count}</b><span>${text('条','rows')}</span></button>`;
+    }).join('')+(!isMeeting()&&!isWide()&&detailScope?`<button type="button" data-clear-risk="1" class="wd-risk-clear">${text('清除风险范围','Clear risk scope')} ×</button>`:'');
     if(html!==lastRiskHtml){bar.innerHTML=html;lastRiskHtml=html;}
     bar.title=text('按当前范围的仓库×SKU记录统计；不同风险类别可能重叠。预测未覆盖不一定是错误。','Warehouse × SKU rows in the current scope; risk categories may overlap. Forecast unavailability may be expected.');
-    const note=document.getElementById('wd-scope-note');if(note)note.textContent=!isWide()&&quickRisk?`${riskName(quickRisk)} · ${scope}`:scope;
+    const note=document.getElementById('wd-scope-note');if(note)note.textContent=!isMeeting()&&!isWide()&&quickRisk?`${riskName(quickRisk)} · ${scope}`:scope;
   }
   function openRiskDetails(type,exactRows){
     const scope=exactRows||baseScopeRows();
@@ -3079,6 +3247,7 @@ const WD_RISK = (() => {
   });
   const legend=document.createElement('span');legend.id='wd-risk-legend';document.getElementById('hCount').before(legend);
   document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{kpis();save();}));
+  document.addEventListener('wd-meeting-change',()=>{if(isMeeting())kpis();});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'){document.querySelectorAll('.ms-select.open').forEach(el=>el.classList.remove('open'));document.querySelectorAll('.wd-more[open],#wd-info[open],#wd-columns[open]').forEach(d=>d.open=false);closeItiModal();}});
   document.addEventListener('click',event=>{document.querySelectorAll('.wd-more[open],#wd-info[open]').forEach(d=>{if(!d.contains(event.target))d.open=false;});});
   window.addEventListener('resize',debounce(()=>syncDashboardTables(),100));
@@ -3105,7 +3274,7 @@ const WD_RISK = (() => {
   populateVerticalSelects();populateHorizontalSelects();
   if(Array.from(document.getElementById('hSub').options).some(o=>o.value===prefs.hSub)){document.getElementById('hSub').value=prefs.hSub;populateHorizontalSelects();}
   ['vWarehouse','hWarehouse'].forEach(id=>{if(Array.isArray(prefs[id])){multiSelectState[id]=new Set(prefs[id].filter(v=>multiSelectLabels[id]?.has(v)));document.querySelectorAll('#'+id+' input').forEach(el=>el.checked=multiSelectState[id].has(el.value));updateMultiSelectLabel(id);}});
-  if(prefs.tab==='horizontal')document.querySelector('[data-tab="horizontal"]').click();
+  if(['horizontal','meeting'].includes(prefs.tab))document.querySelector('[data-tab="'+prefs.tab+'"]').click();
   let language='zh';try{language=localStorage.getItem('wd-language')||'zh';}catch(_){}
   labels();WD_MANAGED_TABLES=true;document.documentElement.dataset.wdLanguageReady='0';
   setLang(language==='en'?'en':'zh');
