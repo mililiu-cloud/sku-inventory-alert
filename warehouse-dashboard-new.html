@@ -1221,7 +1221,6 @@ html:has(body.wd-locked),html:has(#wd-intro[open]){zoom:1}
 })();
 
 </script>
-
 <div id="app">
   <aside id="sidebar" aria-label="仓储库存导航">
     <div class="brand"><div class="wordmark">PLAUD<span aria-hidden="true">✳</span></div>
@@ -1488,12 +1487,12 @@ function escAttr(v){
 }
 function skuPending(key){ return DATA.row_meta?.[key]?.sku_match === 'pending'; }
 function skuPendingBadge(pending){
-  return pending ? `<small class="wd-sku-pending" title="${LANG==='zh'?'按原商品编码显示真实库存；尚未匹配易仓SKU':'Real inventory shown under the original product code; SKU mapping pending'}">${LANG==='zh'?'待匹配易仓 SKU':'SKU mapping pending'}</small>` : '';
+  return pending ? `<small class="wd-sku-pending" title="${LANG==='zh'?'易仓SKU未匹配，使用原商品编码；不借用其他SKU的预测':'SKU mapping pending; original product code shown. No other SKU forecast is used.'}">${LANG==='zh'?'待匹配易仓 SKU':'SKU mapping pending'}</small>` : '';
 }
 function refreshSkuPendingLabels(root){
   root.querySelectorAll('.wd-sku-pending').forEach(el=>{
     el.textContent=LANG==='zh'?'待匹配易仓 SKU':'SKU mapping pending';
-    el.title=LANG==='zh'?'按原商品编码显示真实库存；尚未匹配易仓SKU':'Real inventory shown under the original product code; SKU mapping pending';
+    el.title=LANG==='zh'?'易仓SKU未匹配，使用原商品编码；不借用其他SKU的预测':'SKU mapping pending; original product code shown. No other SKU forecast is used.';
   });
 }
 
@@ -2967,7 +2966,7 @@ const WD_RISK = (() => {
       'History Sales Daily':text('近30天实际日均（回退）','30-day actual daily (fallback)')})[source] || text('无可用销量参考','No usable demand rate');
   }
   function qualityFlags(r) {
-    return {mapping:meta(r).sku_match==='pending',enum:meta(r).sku_match==='pending'||[V.Category,V.Serial,V.Status].some(i=>missing(r[i])),
+    return {mapping:meta(r).sku_match==='pending',enum:[V.Category,V.Serial,V.Status].some(i=>missing(r[i])),
       forecast:[V['Sales Forecast'],V['Monthly Avg/Day'],V['Weekly Avg/Day']].some(i=>missing(r[i])),
       zero: !missing(r[V['Weekly Avg/Day']]) && Number(r[V['Weekly Avg/Day']])===0};
   }
@@ -3300,5 +3299,6 @@ const WD_RISK = (() => {
   setLang(language==='en'?'en':'zh');
 })();
 
-</script></body>
+</script>
+</body>
 </html>
