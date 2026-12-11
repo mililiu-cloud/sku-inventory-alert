@@ -3499,7 +3499,7 @@ const WD_RISK = (() => {
     const empty=document.createElement('div');empty.id='wd-'+prefix+'-empty';empty.className='wd-empty';empty.hidden=true;toolbar.parentElement.appendChild(empty);
   });
   const legend=document.createElement('span');legend.id='wd-risk-legend';document.getElementById('hCount').before(legend);
-  document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{if(btn.dataset.tab==='meeting')renderMeeting();kpis();save();}));
+  document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{if(btn.dataset.tab==='meeting'&&!uxBatch)renderMeeting();kpis();save();}));
   document.addEventListener('wd-meeting-change',()=>{if(isMeeting())kpis();});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'){document.querySelectorAll('.ms-select.open').forEach(el=>el.classList.remove('open'));document.querySelectorAll('.wd-more[open],#wd-info[open],#wd-columns[open]').forEach(d=>d.open=false);closeItiModal();}});
   document.addEventListener('click',event=>{document.querySelectorAll('.wd-more[open],#wd-info[open]').forEach(d=>{if(!d.contains(event.target))d.open=false;});});
