@@ -674,6 +674,12 @@ button.kpi-card .value{font-size:25px;font-weight:650}
 [class*="wd-wh-tone-"] .wd-warehouse-title::before{content:'';display:inline-block;width:3px;height:11px;margin-right:6px;vertical-align:-1px;border-radius:1px;background:currentColor}
 /* Mapping gaps remain visible without reusing red inventory-risk styling. */
 .wd-sku-pending{display:inline-block;margin-left:5px;padding:1px 5px;border:1px solid currentColor;border-radius:4px;color:var(--muted,#807769);font-size:10px;font-weight:500;line-height:1.5;white-space:nowrap;opacity:.85}
+/* Read down numeric columns; keep identifiers and product names easy to scan. */
+#vertTable td:nth-child(-n+6),#vertTable th:nth-child(-n+6),#wideTable td.name-cell,#wideTable th.sk2,#wideTable td.sk3,#wideTable th.sk3{text-align:left}
+#vertTable td:nth-child(n+8):not(:nth-child(17)):not(:nth-child(21)),#vertTable th:nth-child(n+8):not(:nth-child(17)):not(:nth-child(21)),#wideTable tbody td:not(.sticky){text-align:right;font-variant-numeric:tabular-nums lining-nums}
+#vertTable td:nth-child(4),#wideTable td.sk3{font-size:13px;letter-spacing:.01em}
+.st-badge{font-size:12px;line-height:1.4}
+.st-badge.st-fb{opacity:1;font-style:normal;text-decoration:underline dotted;text-decoration-color:var(--muted);text-underline-offset:3px}
 
 /* Satin finish: compact geometry and all data/risk semantics stay unchanged. */
 :root{
@@ -713,28 +719,36 @@ body{font-family:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI","Ping
 
 </style>
 <style>
-.wd-unit-nav{display:flex;align-items:center;gap:6px;margin:0 0 12px;flex-wrap:wrap}
-.wd-unit-nav button{display:inline-flex;align-items:center;gap:8px;padding:8px 22px;border:1px solid var(--border);border-radius:9px;color:var(--muted);background:var(--card);font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-width:110px}
-.wd-unit-nav button[aria-selected=true]{color:var(--text);background:var(--grey-bg);box-shadow:inset 0 0 0 1px var(--border)}
-.wd-unit-nav small{font-weight:400;color:var(--muted);font-size:11px}
+.wd-business-filter{display:inline-flex;align-items:center;gap:8px;margin-left:10px;padding-left:16px;border-left:1px solid var(--border);color:var(--muted);font-size:12px;white-space:nowrap}
+.wd-business-filter select{min-height:32px;min-width:124px;padding:5px 28px 5px 10px;border:1px solid var(--line-strong);border-radius:7px;background:var(--card);color:var(--text);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.wd-business-help{padding-top:8px;border-top:1px solid var(--border)}
 .wd-unit-note{font-size:12px;line-height:1.6;color:var(--muted);margin:8px 2px 12px}
-.wd-box-kpis{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:10px;margin:12px 0}
-.wd-box-kpis>div{padding:14px 18px;border:1px solid var(--border);background:var(--card);border-radius:10px;color:var(--muted);font-size:12px}
-.wd-box-kpis b{display:block;color:var(--text);font-size:27px;margin-top:4px;font-variant-numeric:tabular-nums}
-.wd-box-kpis small{display:block;font-size:11px;margin-top:4px;color:var(--muted)}
-#wd-box-panel .table-wrap{max-height:65vh;overflow:auto}
-#wd-box-table{min-width:1220px;width:100%;font-size:13px}
-#wd-box-table th{position:sticky;top:0;z-index:1;background:var(--grey-bg);font-size:12px}
-#wd-box-table td,#wd-box-table th{padding:10px 12px;white-space:nowrap;text-align:center;border-bottom:1px solid var(--border)}
-#wd-box-table td:nth-child(4){max-width:300px;overflow:hidden;text-overflow:ellipsis;text-align:left}
-#wd-box-table td:nth-child(3){font-family:ui-monospace,monospace;font-size:12px}
+.wd-box-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding-top:7px;margin:0}
+.wd-box-kpis>div{padding:10px 12px;border:1px solid var(--border);background:var(--wd-surface);border-radius:10px;color:var(--muted);font-size:12px;min-width:0;box-shadow:inset 0 1px var(--wd-rim),0 2px 4px var(--wd-soft-shadow)}
+.wd-box-kpis b{display:block;color:var(--text);font-size:25px;line-height:1.15;margin-top:4px;font-weight:650;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.wd-box-kpis small{display:block;font-size:11px;line-height:1.4;margin-top:5px;color:var(--muted)}
+#wd-box-panel input[type=search]{width:260px;flex:0 1 260px;min-width:180px;max-width:320px}
+#wd-box-table{min-width:1350px;width:100%;font-size:14px;border-collapse:separate;border-spacing:0}
+#wd-box-table th{position:sticky;top:0;z-index:2;background:var(--head);font-size:12.5px}
+#wd-box-table td,#wd-box-table th{padding:8px 12px;line-height:1.4;white-space:nowrap;text-align:left;border-bottom:1px solid var(--border)}
+#wd-box-table td:nth-child(4){max-width:300px;overflow:hidden;text-overflow:ellipsis}
+#wd-box-table td:nth-child(3){font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:.01em}
+#wd-box-table td:nth-child(n+6),#wd-box-table th:nth-child(n+6){text-align:right;font-variant-numeric:tabular-nums}
+#wd-box-table td:nth-child(10),#wd-box-table th:nth-child(10){text-align:center}
+#wd-box-table td:nth-child(3),#wd-box-table th:nth-child(3){position:sticky;left:0;z-index:1;background:var(--card);box-shadow:1px 0 0 var(--border)}
+#wd-box-table tbody tr:nth-child(even) td:nth-child(3){background:var(--sub-row)}
+#wd-box-table tbody tr:hover td:nth-child(3){background:var(--blue-light)}
+#wd-box-table th:nth-child(3){z-index:3;background:var(--head)}
+.wd-packaging{display:inline-block;padding:2px 6px;border-radius:4px;background:var(--grey-bg);color:var(--muted);font-size:12px}
 #wd-box-table tfoot{font-weight:700;background:var(--grey-bg)}
+#wd-box-table tfoot td{background:var(--grey-bg);text-align:right}
+#wd-box-table tfoot td:first-child{text-align:left}
 .wd-box-link{border:0;background:none;color:var(--text);text-decoration:underline dotted;text-underline-offset:3px;font:inherit;cursor:pointer;padding:2px 6px}
 body.wd-box-mode #panel-vertical,body.wd-box-mode #panel-horizontal,body.wd-box-mode #panel-meeting,
-body.wd-box-mode .kpis,body.wd-box-mode #wd-risk-bar,body.wd-box-mode .nav-item[data-tab]{display:none!important}
-.nav-item.wd-box-nav{display:none!important}body.wd-box-mode .nav-item.wd-box-nav{display:flex!important}
+body.wd-box-mode .kpis,body.wd-box-mode #wd-risk-bar,body.wd-box-mode .nav-item[data-tab=horizontal],body.wd-box-mode .nav-item[data-tab=meeting]{display:none!important}
 body.wd-return-mode .nav-item[data-tab=meeting]{display:none!important}
-@media(max-width:850px){.wd-box-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.wd-unit-nav button{padding:7px 10px;min-width:90px}.wd-unit-nav small{display:none}}
+@media(max-width:1000px){.wd-box-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.wd-business-filter{margin-left:2px;padding-left:10px}}
+@media(max-width:720px){.wd-business-filter{margin-left:0;padding-left:0;border-left:0}.wd-business-filter>span{display:none}.wd-business-filter select{min-width:110px;font-size:12px}.wd-box-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.wd-box-kpis b{font-size:23px}.wd-box-kpis>div:last-child{grid-column:1/-1}#wd-box-panel input[type=search]{flex:1 1 100%;width:100%;min-width:0;max-width:none}#wd-box-table td:nth-child(3){position:static}}
 
 </style><script>
 /* Presentation only: preserve DATA's source payload; never add cartons to pieces. */
@@ -3485,7 +3499,7 @@ const WD_RISK = (() => {
     const empty=document.createElement('div');empty.id='wd-'+prefix+'-empty';empty.className='wd-empty';empty.hidden=true;toolbar.parentElement.appendChild(empty);
   });
   const legend=document.createElement('span');legend.id='wd-risk-legend';document.getElementById('hCount').before(legend);
-  document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{kpis();save();}));
+  document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{if(btn.dataset.tab==='meeting')renderMeeting();kpis();save();}));
   document.addEventListener('wd-meeting-change',()=>{if(isMeeting())kpis();});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'){document.querySelectorAll('.ms-select.open').forEach(el=>el.classList.remove('open'));document.querySelectorAll('.wd-more[open],#wd-info[open],#wd-columns[open]').forEach(d=>d.open=false);closeItiModal();}});
   document.addEventListener('click',event=>{document.querySelectorAll('.wd-more[open],#wd-info[open]').forEach(d=>{if(!d.contains(event.target))d.open=false;});});
@@ -3524,14 +3538,14 @@ const WD_RISK = (() => {
 (() => {
   const text=(zh,en)=>LANG==='zh'?zh:en,fmt=v=>typeof v==='number'?v.toLocaleString('en-US',{maximumFractionDigits:3}):'—';
   const items=WD_UNITS.b2bItems(WD_SOURCE_DATA),isB2B=()=>WD_STOCK_MODE==='b2b';
-  const nav=document.createElement('nav');nav.className='wd-unit-nav';nav.setAttribute('role','tablist');nav.setAttribute('aria-label','库存业务分类 / Inventory business');
-  document.getElementById('wd-freshness').before(nav);
-  const note=document.createElement('p');note.className='wd-unit-note';nav.after(note);
+  const picker=document.createElement('label');picker.className='wd-business-filter';
+  const pickerLabel=document.createElement('span'),select=document.createElement('select');select.id='wd-business-type';
+  picker.append(pickerLabel,select);document.querySelector('#topbar>div:first-child').appendChild(picker);
+  const note=document.createElement('p');note.className='wd-business-help';document.querySelector('.wd-info-popover').appendChild(note);
   const panel=document.createElement('section');panel.id='wd-box-panel';panel.className='panel-card';
   const cards=document.createElement('div');cards.className='wd-box-kpis';
-  const boxNav=document.createElement('div');boxNav.className='nav-item active wd-box-nav';document.querySelector('.nav-item[data-tab=vertical]').before(boxNav);
   const labels=[['b2c','B2C','B2C'],['b2b','B2B','B2B'],['return','Return Helper','Return Helper']];
-  labels.forEach(([mode])=>{const button=document.createElement('button');button.type='button';button.setAttribute('role','tab');button.dataset.business=mode;nav.appendChild(button);});
+  labels.forEach(([mode,zh,en])=>{const option=document.createElement('option');option.value=mode;option.textContent=LANG==='zh'?zh:en;select.appendChild(option);});
   panel.innerHTML='<div class="panel-toolbar"><input id="wd-box-search" type="search"><select id="wd-box-wh"><option value=""></option></select><button type="button" class="btn-export" id="wd-box-export"></button><button type="button" class="btn-export" id="wd-box-reset"></button><span class="count-label" id="wd-box-count"></span></div><div class="table-wrap"><table id="wd-box-table"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>';
   document.getElementById('panel-vertical').before(cards,panel);
   const headers=()=>[text('平台','System'),text('仓库','Warehouse'),text('原商品编码','Original code'),text('商品名称（原值）','Product (source)'),text('包装','Packaging'),text('箱规 · 件/箱','Pieces/carton'),text('可用原数 · 件','Available source pieces'),text('可用箱当量','Available carton equivalents'),text('在途原数','Original inbound'),text('在途单位','Inbound unit'),text('在途折合 · 件','Inbound equivalent pieces')];
@@ -3545,7 +3559,7 @@ const WD_RISK = (() => {
   function buildRows(){
     if(bodyLanguage===LANG)return;bodyLanguage=LANG;lastRows='';lastCards='';
     panel.querySelector('thead').innerHTML='<tr>'+headers().map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>';
-    panel.querySelector('tbody').innerHTML=items.map((r,i)=>'<tr>'+values(r).map((v,c)=>`<td title="${escAttr(String(v??'—'))}">${c===8?`<button type="button" class="wd-box-link" data-b2b-row="${i}">${fmt(v)}</button>`:esc(typeof v==='number'?fmt(v):v??'—')}</td>`).join('')+'</tr>').join('');
+    panel.querySelector('tbody').innerHTML=items.map((r,i)=>'<tr>'+values(r).map((v,c)=>`<td title="${escAttr(String(v??'—'))}">${c===8&&r.orders.length?`<button type="button" class="wd-box-link" data-b2b-row="${i}">${fmt(v)}</button>`:c===4?`<span class="wd-packaging">${esc(v)}</span>`:esc(typeof v==='number'?fmt(v):v??'—')}</td>`).join('')+'</tr>').join('');
     rowNodes=Array.from(panel.querySelector('tbody').children);
   }
   function render(){
@@ -3575,16 +3589,19 @@ const WD_RISK = (() => {
     document.getElementById('itiModalOverlay').classList.add('show');
   }
   function renderLabels(){
-    nav.querySelectorAll('button').forEach((button,i)=>{button.textContent=labels[i][LANG==='zh'?1:2];button.setAttribute('aria-selected',String(button.dataset.business===WD_STOCK_MODE));});
+    pickerLabel.textContent=text('库存类型','Inventory type');select.setAttribute('aria-label',pickerLabel.textContent);select.value=WD_STOCK_MODE;
+    document.querySelector('.wd-info-popover').appendChild(note);
     note.textContent=text(WD_STOCK_MODE==='b2b'?'B2B包含箱装与单件货，按原商品编码展示；箱数、件数分列，折合件数另列。':WD_STOCK_MODE==='return'?'仅展示新接入的Return Helper五个退货仓，可用和在途分开。':'原有仓库的普通单件库存归B2C；源表标B2B的货和箱装货归B2B。原有仓库中标Return的普通单件也归B2C。',WD_STOCK_MODE==='b2b'?'B2B includes cartons and loose products. Original codes and counts are retained; carton and piece totals are separate.':WD_STOCK_MODE==='return'?'Only the five Return Helper warehouses. Available and inbound remain separate.':'Original-warehouse single items are B2C; B2B-labelled items and cartons are B2B. Legacy Return-labelled single items remain in B2C.');
-    boxNav.textContent=text('▤  B2B库存明细','▤  B2B inventory');
     panel.querySelector('input').placeholder=text('搜索原编码 / 名称 / SKU / 单号','Search code / product / SKU / order');
     document.getElementById('wd-box-export').textContent=text('导出B2B明细','Export B2B');document.getElementById('wd-box-reset').textContent=text('重置','Reset');
     panel.querySelector('select').options[0].textContent=text('全部仓库','All warehouses');
     document.body.classList.toggle('wd-box-mode',isB2B());document.body.classList.toggle('wd-return-mode',WD_STOCK_MODE==='return');
     panel.hidden=cards.hidden=!isB2B();
     const trend=document.getElementById('wd-trend');trend.disabled=WD_STOCK_MODE==='return';
-    if(isB2B()){document.getElementById('wd-scope-note').textContent=text('B2B · 箱装及单件','B2B · cartons and loose items');render();}
+    if(isB2B()){
+      document.querySelectorAll('.nav-item[data-tab]').forEach(el=>el.classList.toggle('active',el.dataset.tab==='vertical'));
+      document.getElementById('wd-scope-note').textContent=text('B2B · 箱装及单件','B2B · cartons and loose items');render();
+    }
   }
   function switchMode(mode){
     if(mode===WD_STOCK_MODE||!labels.some(([key])=>key===mode))return;
@@ -3598,7 +3615,7 @@ const WD_RISK = (() => {
     document.documentElement.dataset.businessSwitchJsMs=(performance.now()-start).toFixed(1);
     requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.dataset.businessSwitchPaintMs=(performance.now()-start).toFixed(1)));
   }
-  nav.addEventListener('click',event=>{const button=event.target.closest('[data-business]');if(button)switchMode(button.dataset.business);});
+  select.addEventListener('change',()=>switchMode(select.value));
   const whs=[...new Map(items.map(r=>[r.system+'|'+r.warehouse,r])).values()];whs.forEach(r=>{const o=document.createElement('option');o.value=r.system+'|'+r.warehouse;o.textContent=r.system+' / '+whShort(r.warehouse);panel.querySelector('select').appendChild(o);});
   panel.querySelector('input').addEventListener('input',debounce(render,120));panel.querySelector('select').addEventListener('change',render);
   panel.querySelector('#wd-box-reset').addEventListener('click',()=>{panel.querySelector('input').value='';panel.querySelector('select').value='';render();});
